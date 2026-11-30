@@ -50,6 +50,39 @@ def search_repair_jobs(repair_jobs):
         print("No matching repair jobs found.")
 
 
+def update_repair_status(repair_jobs):
+    if not repair_jobs:
+        print("No repair jobs found.")
+        return
+
+    view_repair_jobs(repair_jobs)
+    job_id = input("Enter job ID: ").strip()
+
+    for job in repair_jobs:
+        if str(job["id"]) == job_id:
+            print("1. Pending")
+            print("2. In Progress")
+            print("3. Completed")
+
+            choice = input("Choose new status: ").strip()
+
+            statuses = {
+                "1": "Pending",
+                "2": "In Progress",
+                "3": "Completed"
+            }
+
+            if choice in statuses:
+                job["status"] = statuses[choice]
+                print("Repair status updated successfully!")
+            else:
+                print("Invalid status choice.")
+
+            return
+
+    print("Repair job not found.")
+
+
 def main():
     repair_jobs = []
 
@@ -71,7 +104,7 @@ def main():
         elif choice == "3":
             search_repair_jobs(repair_jobs)
         elif choice == "4":
-            print("This option is coming soon.")
+            update_repair_status(repair_jobs)
         elif choice == "5":
             print("Goodbye!")
             break
