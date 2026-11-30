@@ -30,6 +30,26 @@ def view_repair_jobs(repair_jobs):
         print(f"Status: {job['status']}")
 
 
+def search_repair_jobs(repair_jobs):
+    keyword = input("Enter customer or device name: ").strip().lower()
+
+    if not keyword:
+        print("Please enter a search term.")
+        return
+
+    results = []
+
+    for job in repair_jobs:
+        if keyword in job["customer"].lower() or keyword in job["device"].lower():
+            results.append(job)
+
+    if results:
+        print("Matching repair jobs found!")
+        view_repair_jobs(results)
+    else:
+        print("No matching repair jobs found.")
+
+
 def main():
     repair_jobs = []
 
@@ -48,11 +68,13 @@ def main():
             add_repair_job(repair_jobs)
         elif choice == "2":
             view_repair_jobs(repair_jobs)
+        elif choice == "3":
+            search_repair_jobs(repair_jobs)
+        elif choice == "4":
+            print("This option is coming soon.")
         elif choice == "5":
             print("Goodbye!")
             break
-        elif choice in ("3", "4"):
-            print("This option is coming soon.")
         else:
             print("Please enter a number from 1 to 5.")
 
