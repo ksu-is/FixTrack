@@ -1,3 +1,22 @@
+import json
+from pathlib import Path
+
+DATA_FILE = Path(__file__).with_name("repair_jobs.json")
+
+
+def load_repair_jobs():
+    if DATA_FILE.exists():
+        with open(DATA_FILE, "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    return []
+
+
+def save_repair_jobs(repair_jobs):
+    with open(DATA_FILE, "w", encoding="utf-8") as file:
+        json.dump(repair_jobs, file, indent=4)
+
+
 def add_repair_job(repair_jobs):
     customer = input("Enter customer name: ")
     device = input("Enter device name: ")
@@ -12,6 +31,7 @@ def add_repair_job(repair_jobs):
     }
 
     repair_jobs.append(job)
+    save_repair_jobs(repair_jobs)
     print("Repair job added successfully!")
 
 
@@ -74,6 +94,7 @@ def update_repair_status(repair_jobs):
 
             if choice in statuses:
                 job["status"] = statuses[choice]
+                save_repair_jobs(repair_jobs)
                 print("Repair status updated successfully!")
             else:
                 print("Invalid status choice.")
@@ -84,7 +105,7 @@ def update_repair_status(repair_jobs):
 
 
 def main():
-    repair_jobs = []
+    repair_jobs = load_repair_jobs()
 
     print("Welcome to FixTrack!")
 
