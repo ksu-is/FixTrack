@@ -18,12 +18,26 @@ def save_repair_jobs(repair_jobs):
 
 
 def add_repair_job(repair_jobs):
-    customer = input("Enter customer name: ")
-    device = input("Enter device name: ")
-    issue = input("Describe the repair issue: ")
+    customer = input("Enter customer name: ").strip()
+
+    if not customer:
+        print("Customer name cannot be empty.")
+        return
+
+    device = input("Enter device name: ").strip()
+
+    if not device:
+        print("Device name cannot be empty.")
+        return
+
+    issue = input("Describe the repair issue: ").strip()
+
+    if not issue:
+        print("Repair issue cannot be empty.")
+        return
 
     job = {
-        "id": len(repair_jobs) + 1,
+        "id": max((job["id"] for job in repair_jobs), default=0) + 1,
         "customer": customer,
         "device": device,
         "issue": issue,
@@ -33,8 +47,7 @@ def add_repair_job(repair_jobs):
     repair_jobs.append(job)
     save_repair_jobs(repair_jobs)
     print("Repair job added successfully!")
-
-
+    
 def view_repair_jobs(repair_jobs):
     if not repair_jobs:
         print("No repair jobs found.")
