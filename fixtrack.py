@@ -47,7 +47,7 @@ def add_repair_job(repair_jobs):
     repair_jobs.append(job)
     save_repair_jobs(repair_jobs)
     print("Repair job added successfully!")
-    
+
 def view_repair_jobs(repair_jobs):
     if not repair_jobs:
         print("No repair jobs found.")
@@ -116,6 +116,19 @@ def update_repair_status(repair_jobs):
 
     print("Repair job not found.")
 
+def repair_summary(repair_jobs):
+    print("\n--- Repair Job Summary ---")
+
+    print(f"Total repair jobs: {len(repair_jobs)}")
+
+    status_counts = {}
+
+    for job in repair_jobs:
+        status = job["status"]
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    for status, count in status_counts.items():
+        print(f"{status}: {count}")
 
 def main():
     repair_jobs = load_repair_jobs()
@@ -127,7 +140,8 @@ def main():
         print("2. View repair jobs")
         print("3. Search repair jobs")
         print("4. Update repair status")
-        print("5. Exit")
+        print("5. Repair job summary")
+        print("6. Exit")
 
         choice = input("Choose an option: ").strip()
 
@@ -140,10 +154,12 @@ def main():
         elif choice == "4":
             update_repair_status(repair_jobs)
         elif choice == "5":
+            repair_summary(repair_jobs)
+        elif choice == "6":
             print("Goodbye!")
             break
         else:
-            print("Please enter a number from 1 to 5.")
+            print("Please enter a number from 1 to 6.")
 
 
 if __name__ == "__main__":
